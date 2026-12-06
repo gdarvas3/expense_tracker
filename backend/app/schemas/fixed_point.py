@@ -13,18 +13,29 @@ from pydantic import BeforeValidator, PlainSerializer
 HUNDREDTHS_PER_UNIT = 100
 TWO_DECIMAL_PLACES = Decimal("0.01")
 ACCEPTED_INPUT_TYPES = (str, int, float, Decimal)
+# SQLite stores integers as signed 64-bit values.
+LARGEST_STORABLE_HUNDREDTHS = 2**63 - 1
 
 
 def parse_hundredths(value: object) -> int:
     """Convert a decimal value with at most two decimal places to an integer of hundredths.
 
     Raises:
-        ValueError: If the value is not a finite number or has more than two decimals.
+        ValueError: If the value is not a finite number, has more than two decimals, or is
+            too large to store.
     """
     decimal_value = to_finite_decimal(value)
+    ensure_storable(decimal_value)
     if decimal_value != decimal_value.quantize(TWO_DECIMAL_PLACES):
         raise ValueError("must have at most 2 decimal places")
     return int(decimal_value * HUNDREDTHS_PER_UNIT)
+
+
+def ensure_storable(decimal_value: Decimal) -> None:
+    # AC-5: checked before quantize(), which raises InvalidOperation beyond 28 digits. Only a
+    # ValueError becomes a validation error (400); any other exception would be a 500.
+    if abs(decimal_value) * HUNDREDTHS_PER_UNIT > LARGEST_STORABLE_HUNDREDTHS:
+        raise ValueError("is too large")
 
 
 def to_finite_decimal(value: object) -> Decimal:

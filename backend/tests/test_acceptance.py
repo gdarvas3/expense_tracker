@@ -137,6 +137,15 @@ def exact_shares_above_total(payer_id: int, other_id: int) -> dict[str, object]:
     return exact_expense(payer_id, "100.00", {payer_id: "50.00", other_id: "50.01"})
 
 
+def amount_too_large_to_store(payer_id: int, other_id: int) -> dict[str, object]:
+    # One cent more than a signed 64-bit integer of cents can hold.
+    return equal_expense(payer_id, "92233720368547758.08", [payer_id, other_id])
+
+
+def amount_beyond_decimal_precision(payer_id: int, other_id: int) -> dict[str, object]:
+    return equal_expense(payer_id, "1e30", [payer_id, other_id])
+
+
 @pytest.mark.parametrize(
     "build_invalid_expense",
     [
@@ -146,6 +155,8 @@ def exact_shares_above_total(payer_id: int, other_id: int) -> dict[str, object]:
         percentages_above_100,
         exact_shares_below_total,
         exact_shares_above_total,
+        amount_too_large_to_store,
+        amount_beyond_decimal_precision,
     ],
     ids=[
         "amount-zero",
@@ -154,6 +165,8 @@ def exact_shares_above_total(payer_id: int, other_id: int) -> dict[str, object]:
         "percentages-above-100",
         "exact-sum-below-total",
         "exact-sum-above-total",
+        "amount-too-large-to-store",
+        "amount-beyond-decimal-precision",
     ],
 )
 def test_ac5_invalid_split_is_rejected_with_400(

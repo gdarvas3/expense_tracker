@@ -36,6 +36,22 @@ def test_parse_hundredths_rejects_invalid_values(raw_value: object) -> None:
 
 
 @pytest.mark.parametrize(
+    "raw_value",
+    ["92233720368547758.08", "-92233720368547758.09", "1e30", "1" + "0" * 40, 1e30],
+    ids=["one-cent-over", "negative", "exponent", "41-digits", "float"],
+)
+def test_parse_hundredths_rejects_values_too_large_to_store(raw_value: object) -> None:
+    # AC-5: a value the database cannot store is invalid input, so it must be a ValueError;
+    # any other exception would surface as HTTP 500 instead of 400.
+    with pytest.raises(ValueError):
+        parse_hundredths(raw_value)
+
+
+def test_parse_hundredths_accepts_the_largest_storable_value() -> None:
+    assert parse_hundredths("92233720368547758.07") == 2**63 - 1
+
+
+@pytest.mark.parametrize(
     ("hundredths", "expected_text"),
     [
         (10000, "100.00"),
