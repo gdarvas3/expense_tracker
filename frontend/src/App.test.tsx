@@ -32,6 +32,7 @@ describe('App', function appSuite() {
       'GET /api/users': { body: [ALICE, BOB] },
       'GET /api/groups/10': { body: GROUP },
       'GET /api/groups/10/expenses': { body: [] },
+      'GET /api/groups/10/settlements': { body: [] },
       'GET /api/groups/10/balances': {
         body: [
           { user_id: 1, net: '40.00' },

@@ -200,6 +200,7 @@ def test_ac6_member_with_zero_balance_can_be_removed(api: ExpenseApi) -> None:
         ("GET", "/balances"),
         ("GET", "/settlement-plan"),
         ("POST", "/settlements"),
+        ("GET", "/settlements"),
         ("POST", "/members"),
         ("DELETE", "/members/1"),
     ],

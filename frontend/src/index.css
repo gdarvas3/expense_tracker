@@ -328,6 +328,11 @@ main.narrow .panel {
   text-transform: uppercase;
 }
 
+/* A further block on the same receipt, e.g. the payments under the expenses. */
+.receipt-section {
+  margin-top: 2rem;
+}
+
 .receipt table {
   font-size: 0.875rem;
 }

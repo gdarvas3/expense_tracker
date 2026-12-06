@@ -1,0 +1,1922 @@
+
+ RUN  v5.1.0 /Users/gabordarvas/repos/msc_2/expense_tracker/frontend
+
+ ✓ src/api/client.test.ts > apiRequest > sends the current user as the X-User-Id header 3ms
+ ✓ src/api/client.test.ts > apiRequest > sends a JSON body 1ms
+ ✓ src/api/client.test.ts > apiRequest > returns undefined for 204 No Content 0ms
+ ✓ src/api/client.test.ts > apiRequest > throws an ApiError carrying the status and the backend message 1ms
+ ✓ src/api/client.test.ts > apiRequest > joins validation issues into one readable message 0ms
+ ✓ src/api/client.test.ts > describeError > uses the message of an ApiError and a generic text otherwise 0ms
+ × src/components/SettlementList.test.tsx > SettlementList > shows who paid whom and how much 45ms
+   → Unable to find an accessible element with the role "table" and name "Payments"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ × src/components/SettlementList.test.tsx > SettlementList > says so when no payment has been recorded 1ms
+   → Unable to find an element with the text: No payments yet.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ✓ src/components/SettlementForm.test.tsx > SettlementForm > submits a payment from the caller to the chosen member (AC-8) 88ms
+ ✓ src/components/SettlementForm.test.tsx > SettlementForm > shows the backend error 33ms
+ ✓ src/App.test.tsx > App > redirects to the login page when nobody is logged in 50ms
+ ✓ src/App.test.tsx > App > logs in as the chosen user and shows their groups 28ms
+ ✓ src/App.test.tsx > App > shows the group members, balances and settlement plan 13ms
+ ✓ src/App.test.tsx > App > shows the backend message when a non-member opens a group (AC-7) 3ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lists the expenses of the group 59ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > submits an equal split among all members by default 103ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > submits a percentage per participant 81ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > leaves out unticked members in an exact split 61ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > shows the backend error and keeps the input (AC-5) 41ms
+ × src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lists the recorded payments of the group 1011ms
+   → Unable to find role="table" and name "Payments"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        SPLITTER
+        <span
+          class="brand-slash"
+        >
+          /
+        </span>
+      </span>
+      <nav
+        aria-label="Account"
+        class="account"
+      >
+        <span>
+          Logged in as 
+          Alice
+        </span>
+        <button
+          type="button"
+        >
+          Log out
+        </button>
+      </nav>
+    </header>
+    <main>
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/"
+      >
+        ← My groups
+      </a>
+      <div
+        class="page-title"
+      >
+        <h1>
+          Flat 4B
+        </h1>
+        <p
+          class="meta"
+        >
+          GROUP #
+          10
+           · 
+          2
+           MEMBERS
+        </p>
+      </div>
+      <div
+        class="group-layout"
+      >
+        <section
+          aria-labelledby="expenses-heading"
+          class="receipt"
+        >
+          <p
+            aria-hidden="true"
+            class="receipt-banner"
+          >
+            *** SHARED EXPENSES ***
+          </p>
+          <h2
+            id="expenses-heading"
+          >
+            Expenses
+          </h2>
+          <table
+            aria-label="Expenses"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Description
+                </th>
+                <th>
+                  Paid by
+                </th>
+                <th>
+                  Split
+                </th>
+                <th
+                  class="amount"
+                >
+                  Amount
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  Groceries
+                </td>
+                <td>
+                  Alice
+                </td>
+                <td>
+                  Equally
+                </td>
+                <td
+                  class="amount"
+                >
+                  80.00
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div
+            aria-hidden="true"
+            class="receipt-footer"
+          >
+            <div
+              class="barcode"
+            />
+            THANK YOU FOR SPLITTING FAIRLY
+          </div>
+        </section>
+        <div
+          class="group-side"
+        >
+          <section
+            class="panel"
+          >
+            <h2>
+              Balances
+            </h2>
+            <table
+              aria-label="Balances"
+            >
+              <thead>
+                <tr>
+                  <th>
+                    Member
+                  </th>
+                  <th
+                    class="amount"
+                  >
+                    Net balance
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Alice
+                  </td>
+                  <td
+                    class="amount positive"
+                  >
+                    40.00
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Bob
+                  </td>
+                  <td
+                    class="amount negative"
+                  >
+                    -40.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section>
+            <h2>
+              Settlement plan
+            </h2>
+            <ul
+              class="slips"
+            >
+              <li
+                class="slip"
+              >
+                <span
+                  aria-hidden="true"
+                  class="slip-label"
+                >
+                  IOU
+                </span>
+                <span
+                  class="slip-text"
+                >
+                  Bob
+                   pays 
+                  Alice
+                   
+                  40.00
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Add an expense
+            </h2>
+            <form
+              aria-label="New expense"
+              class="stacked"
+            >
+              <label
+                for="expense-description"
+              >
+                Description
+              </label>
+              <input
+                id="expense-description"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="expense-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-payer"
+              >
+                Paid by
+              </label>
+              <select
+                id="expense-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="expense-split"
+              >
+                Split
+              </label>
+              <select
+                id="expense-split"
+              >
+                <option
+                  value="equal"
+                >
+                  Equally
+                </option>
+                <option
+                  value="percentage"
+                >
+                  By percentage
+                </option>
+                <option
+                  value="exact"
+                >
+                  By exact amounts
+                </option>
+              </select>
+              <fieldset>
+                <legend>
+                  Shared by
+                </legend>
+                <ul
+                  class="participants"
+                >
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Alice
+                    </label>
+                  </li>
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Bob
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                type="submit"
+              >
+                Add expense
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Record a payment
+            </h2>
+            <form
+              aria-label="Record a payment"
+            >
+              <label
+                for="settlement-payer"
+              >
+                From
+              </label>
+              <select
+                id="settlement-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-payee"
+              >
+                To
+              </label>
+              <select
+                id="settlement-payee"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="settlement-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <button
+                type="submit"
+              >
+                Record payment
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Members
+            </h2>
+            <ul
+              class="member-list"
+            >
+              <li>
+                Alice
+                 (admin)
+              </li>
+              <li>
+                Bob
+                <button
+                  class="link-button"
+                  type="button"
+                >
+                  Remove 
+                  Bob
+                </button>
+              </li>
+            </ul>
+            <form
+              aria-label="Add member"
+            >
+              <label
+                for="new-member"
+              >
+                User
+              </label>
+              <select
+                id="new-member"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="3"
+                >
+                  Carol
+                </option>
+              </select>
+              <button
+                type="submit"
+              >
+                Add member
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        SPLITTER
+        <span
+          class="brand-slash"
+        >
+          /
+        </span>
+      </span>
+      <nav
+        aria-label="Account"
+        class="account"
+      >
+        <span>
+          Logged in as 
+          Alice
+        </span>
+        <button
+          type="button"
+        >
+          Log out
+        </button>
+      </nav>
+    </header>
+    <main>
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/"
+      >
+        ← My groups
+      </a>
+      <div
+        class="page-title"
+      >
+        <h1>
+          Flat 4B
+        </h1>
+        <p
+          class="meta"
+        >
+          GROUP #
+          10
+           · 
+          2
+           MEMBERS
+        </p>
+      </div>
+      <div
+        class="group-layout"
+      >
+        <section
+          aria-labelledby="expenses-heading"
+          class="receipt"
+        >
+          <p
+            aria-hidden="true"
+            class="receipt-banner"
+          >
+            *** SHARED EXPENSES ***
+          </p>
+          <h2
+            id="expenses-heading"
+          >
+            Expenses
+          </h2>
+          <table
+            aria-label="Expenses"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Description
+                </th>
+                <th>
+                  Paid by
+                </th>
+                <th>
+                  Split
+                </th>
+                <th
+                  class="amount"
+                >
+                  Amount
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  Groceries
+                </td>
+                <td>
+                  Alice
+                </td>
+                <td>
+                  Equally
+                </td>
+                <td
+                  class="amount"
+                >
+                  80.00
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div
+            aria-hidden="true"
+            class="receipt-footer"
+          >
+            <div
+              class="barcode"
+            />
+            THANK YOU FOR SPLITTING FAIRLY
+          </div>
+        </section>
+        <div
+          class="group-side"
+        >
+          <section
+            class="panel"
+          >
+            <h2>
+              Balances
+            </h2>
+            <table
+              aria-label="Balances"
+            >
+              <thead>
+                <tr>
+                  <th>
+                    Member
+                  </th>
+                  <th
+                    class="amount"
+                  >
+                    Net balance
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Alice
+                  </td>
+                  <td
+                    class="amount positive"
+                  >
+                    40.00
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Bob
+                  </td>
+                  <td
+                    class="amount negative"
+                  >
+                    -40.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section>
+            <h2>
+              Settlement plan
+            </h2>
+            <ul
+              class="slips"
+            >
+              <li
+                class="slip"
+              >
+                <span
+                  aria-hidden="true"
+                  class="slip-label"
+                >
+                  IOU
+                </span>
+                <span
+                  class="slip-text"
+                >
+                  Bob
+                   pays 
+                  Alice
+                   
+                  40.00
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Add an expense
+            </h2>
+            <form
+              aria-label="New expense"
+              class="stacked"
+            >
+              <label
+                for="expense-description"
+              >
+                Description
+              </label>
+              <input
+                id="expense-description"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="expense-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-payer"
+              >
+                Paid by
+              </label>
+              <select
+                id="expense-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="expense-split"
+              >
+                Split
+              </label>
+              <select
+                id="expense-split"
+              >
+                <option
+                  value="equal"
+                >
+                  Equally
+                </option>
+                <option
+                  value="percentage"
+                >
+                  By percentage
+                </option>
+                <option
+                  value="exact"
+                >
+                  By exact amounts
+                </option>
+              </select>
+              <fieldset>
+                <legend>
+                  Shared by
+                </legend>
+                <ul
+                  class="participants"
+                >
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Alice
+                    </label>
+                  </li>
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Bob
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                type="submit"
+              >
+                Add expense
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Record a payment
+            </h2>
+            <form
+              aria-label="Record a payment"
+            >
+              <label
+                for="settlement-payer"
+              >
+                From
+              </label>
+              <select
+                id="settlement-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-payee"
+              >
+                To
+              </label>
+              <select
+                id="settlement-payee"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="settlement-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <button
+                type="submit"
+              >
+                Record payment
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Members
+            </h2>
+            <ul
+              class="member-list"
+            >
+              <li>
+                Alice
+                 (admin)
+              </li>
+              <li>
+                Bob
+                <button
+                  class="link-button"
+                  type="button"
+                >
+                  Remove 
+                  Bob
+                </button>
+              </li>
+            </ul>
+            <form
+              aria-label="Add member"
+            >
+              <label
+                for="new-member"
+              >
+                User
+              </label>
+              <select
+                id="new-member"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="3"
+                >
+                  Carol
+                </option>
+              </select>
+              <button
+                type="submit"
+              >
+                Add member
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > records an expense and reloads the balances 73ms
+ × src/pages/GroupDetailPage.test.tsx > GroupDetailPage > records a settlement and reloads the plan (AC-8) 40ms
+   → expected +0 to be 2 // Object.is equality
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lets the admin add a member who is not in the group yet 23ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > shows why a member with a balance cannot be removed (AC-6) 16ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > hides member management from regular members 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/SettlementList.test.tsx > SettlementList > shows who paid whom and how much
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "Payments"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ showsPayment src/components/SettlementList.test.tsx:10:19
+      8|     render(<SettlementList settlements={[REPAYMENT]} userNames={USER_N…
+      9|
+     10|     expect(screen.getByRole('table', { name: 'Payments' })).toBeInTheD…
+       |                   ^
+     11|     expect(screen.getByRole('row', { name: 'Bob Alice 15.00' })).toBeI…
+     12|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/components/SettlementList.test.tsx > SettlementList > says so when no payment has been recorded
+TestingLibraryElementError: Unable to find an element with the text: No payments yet.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ showsEmptyState src/components/SettlementList.test.tsx:17:19
+     15|     render(<SettlementList settlements={[]} userNames={USER_NAMES} />)
+     16|
+     17|     expect(screen.getByText('No payments yet.')).toBeInTheDocument()
+       |                   ^
+     18|     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+     19|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lists the recorded payments of the group
+TestingLibraryElementError: Unable to find role="table" and name "Payments"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        SPLITTER
+        <span
+          class="brand-slash"
+        >
+          /
+        </span>
+      </span>
+      <nav
+        aria-label="Account"
+        class="account"
+      >
+        <span>
+          Logged in as 
+          Alice
+        </span>
+        <button
+          type="button"
+        >
+          Log out
+        </button>
+      </nav>
+    </header>
+    <main>
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/"
+      >
+        ← My groups
+      </a>
+      <div
+        class="page-title"
+      >
+        <h1>
+          Flat 4B
+        </h1>
+        <p
+          class="meta"
+        >
+          GROUP #
+          10
+           · 
+          2
+           MEMBERS
+        </p>
+      </div>
+      <div
+        class="group-layout"
+      >
+        <section
+          aria-labelledby="expenses-heading"
+          class="receipt"
+        >
+          <p
+            aria-hidden="true"
+            class="receipt-banner"
+          >
+            *** SHARED EXPENSES ***
+          </p>
+          <h2
+            id="expenses-heading"
+          >
+            Expenses
+          </h2>
+          <table
+            aria-label="Expenses"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Description
+                </th>
+                <th>
+                  Paid by
+                </th>
+                <th>
+                  Split
+                </th>
+                <th
+                  class="amount"
+                >
+                  Amount
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  Groceries
+                </td>
+                <td>
+                  Alice
+                </td>
+                <td>
+                  Equally
+                </td>
+                <td
+                  class="amount"
+                >
+                  80.00
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div
+            aria-hidden="true"
+            class="receipt-footer"
+          >
+            <div
+              class="barcode"
+            />
+            THANK YOU FOR SPLITTING FAIRLY
+          </div>
+        </section>
+        <div
+          class="group-side"
+        >
+          <section
+            class="panel"
+          >
+            <h2>
+              Balances
+            </h2>
+            <table
+              aria-label="Balances"
+            >
+              <thead>
+                <tr>
+                  <th>
+                    Member
+                  </th>
+                  <th
+                    class="amount"
+                  >
+                    Net balance
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Alice
+                  </td>
+                  <td
+                    class="amount positive"
+                  >
+                    40.00
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Bob
+                  </td>
+                  <td
+                    class="amount negative"
+                  >
+                    -40.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section>
+            <h2>
+              Settlement plan
+            </h2>
+            <ul
+              class="slips"
+            >
+              <li
+                class="slip"
+              >
+                <span
+                  aria-hidden="true"
+                  class="slip-label"
+                >
+                  IOU
+                </span>
+                <span
+                  class="slip-text"
+                >
+                  Bob
+                   pays 
+                  Alice
+                   
+                  40.00
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Add an expense
+            </h2>
+            <form
+              aria-label="New expense"
+              class="stacked"
+            >
+              <label
+                for="expense-description"
+              >
+                Description
+              </label>
+              <input
+                id="expense-description"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="expense-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-payer"
+              >
+                Paid by
+              </label>
+              <select
+                id="expense-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="expense-split"
+              >
+                Split
+              </label>
+              <select
+                id="expense-split"
+              >
+                <option
+                  value="equal"
+                >
+                  Equally
+                </option>
+                <option
+                  value="percentage"
+                >
+                  By percentage
+                </option>
+                <option
+                  value="exact"
+                >
+                  By exact amounts
+                </option>
+              </select>
+              <fieldset>
+                <legend>
+                  Shared by
+                </legend>
+                <ul
+                  class="participants"
+                >
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Alice
+                    </label>
+                  </li>
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Bob
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                type="submit"
+              >
+                Add expense
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Record a payment
+            </h2>
+            <form
+              aria-label="Record a payment"
+            >
+              <label
+                for="settlement-payer"
+              >
+                From
+              </label>
+              <select
+                id="settlement-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-payee"
+              >
+                To
+              </label>
+              <select
+                id="settlement-payee"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="settlement-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <button
+                type="submit"
+              >
+                Record payment
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Members
+            </h2>
+            <ul
+              class="member-list"
+            >
+              <li>
+                Alice
+                 (admin)
+              </li>
+              <li>
+                Bob
+                <button
+                  class="link-button"
+                  type="button"
+                >
+                  Remove 
+                  Bob
+                </button>
+              </li>
+            </ul>
+            <form
+              aria-label="Add member"
+            >
+              <label
+                for="new-member"
+              >
+                User
+              </label>
+              <select
+                id="new-member"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="3"
+                >
+                  Carol
+                </option>
+              </select>
+              <button
+                type="submit"
+              >
+                Add member
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="app-header"
+    >
+      <span
+        class="brand"
+      >
+        SPLITTER
+        <span
+          class="brand-slash"
+        >
+          /
+        </span>
+      </span>
+      <nav
+        aria-label="Account"
+        class="account"
+      >
+        <span>
+          Logged in as 
+          Alice
+        </span>
+        <button
+          type="button"
+        >
+          Log out
+        </button>
+      </nav>
+    </header>
+    <main>
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/"
+      >
+        ← My groups
+      </a>
+      <div
+        class="page-title"
+      >
+        <h1>
+          Flat 4B
+        </h1>
+        <p
+          class="meta"
+        >
+          GROUP #
+          10
+           · 
+          2
+           MEMBERS
+        </p>
+      </div>
+      <div
+        class="group-layout"
+      >
+        <section
+          aria-labelledby="expenses-heading"
+          class="receipt"
+        >
+          <p
+            aria-hidden="true"
+            class="receipt-banner"
+          >
+            *** SHARED EXPENSES ***
+          </p>
+          <h2
+            id="expenses-heading"
+          >
+            Expenses
+          </h2>
+          <table
+            aria-label="Expenses"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Description
+                </th>
+                <th>
+                  Paid by
+                </th>
+                <th>
+                  Split
+                </th>
+                <th
+                  class="amount"
+                >
+                  Amount
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  Groceries
+                </td>
+                <td>
+                  Alice
+                </td>
+                <td>
+                  Equally
+                </td>
+                <td
+                  class="amount"
+                >
+                  80.00
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div
+            aria-hidden="true"
+            class="receipt-footer"
+          >
+            <div
+              class="barcode"
+            />
+            THANK YOU FOR SPLITTING FAIRLY
+          </div>
+        </section>
+        <div
+          class="group-side"
+        >
+          <section
+            class="panel"
+          >
+            <h2>
+              Balances
+            </h2>
+            <table
+              aria-label="Balances"
+            >
+              <thead>
+                <tr>
+                  <th>
+                    Member
+                  </th>
+                  <th
+                    class="amount"
+                  >
+                    Net balance
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Alice
+                  </td>
+                  <td
+                    class="amount positive"
+                  >
+                    40.00
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Bob
+                  </td>
+                  <td
+                    class="amount negative"
+                  >
+                    -40.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section>
+            <h2>
+              Settlement plan
+            </h2>
+            <ul
+              class="slips"
+            >
+              <li
+                class="slip"
+              >
+                <span
+                  aria-hidden="true"
+                  class="slip-label"
+                >
+                  IOU
+                </span>
+                <span
+                  class="slip-text"
+                >
+                  Bob
+                   pays 
+                  Alice
+                   
+                  40.00
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Add an expense
+            </h2>
+            <form
+              aria-label="New expense"
+              class="stacked"
+            >
+              <label
+                for="expense-description"
+              >
+                Description
+              </label>
+              <input
+                id="expense-description"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="expense-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <label
+                for="expense-payer"
+              >
+                Paid by
+              </label>
+              <select
+                id="expense-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="expense-split"
+              >
+                Split
+              </label>
+              <select
+                id="expense-split"
+              >
+                <option
+                  value="equal"
+                >
+                  Equally
+                </option>
+                <option
+                  value="percentage"
+                >
+                  By percentage
+                </option>
+                <option
+                  value="exact"
+                >
+                  By exact amounts
+                </option>
+              </select>
+              <fieldset>
+                <legend>
+                  Shared by
+                </legend>
+                <ul
+                  class="participants"
+                >
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Alice
+                    </label>
+                  </li>
+                  <li
+                    class="participant"
+                  >
+                    <label>
+                      <input
+                        checked=""
+                        type="checkbox"
+                      />
+                      Bob
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                type="submit"
+              >
+                Add expense
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Record a payment
+            </h2>
+            <form
+              aria-label="Record a payment"
+            >
+              <label
+                for="settlement-payer"
+              >
+                From
+              </label>
+              <select
+                id="settlement-payer"
+                required=""
+              >
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-payee"
+              >
+                To
+              </label>
+              <select
+                id="settlement-payee"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="1"
+                >
+                  Alice
+                </option>
+                <option
+                  value="2"
+                >
+                  Bob
+                </option>
+              </select>
+              <label
+                for="settlement-amount"
+              >
+                Amount
+              </label>
+              <input
+                id="settlement-amount"
+                inputmode="decimal"
+                placeholder="0.00"
+                required=""
+                value=""
+              />
+              <button
+                type="submit"
+              >
+                Record payment
+              </button>
+            </form>
+          </section>
+          <section
+            class="panel"
+          >
+            <h2>
+              Members
+            </h2>
+            <ul
+              class="member-list"
+            >
+              <li>
+                Alice
+                 (admin)
+              </li>
+              <li>
+                Bob
+                <button
+                  class="link-button"
+                  type="button"
+                >
+                  Remove 
+                  Bob
+                </button>
+              </li>
+            </ul>
+            <form
+              aria-label="Add member"
+            >
+              <label
+                for="new-member"
+              >
+                User
+              </label>
+              <select
+                id="new-member"
+                required=""
+              >
+                <option
+                  disabled=""
+                  value=""
+                >
+                  Choose…
+                </option>
+                <option
+                  value="3"
+                >
+                  Carol
+                </option>
+              </select>
+              <button
+                type="submit"
+              >
+                Add member
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ listsPayments src/pages/GroupDetailPage.test.tsx:39:39
+     37|     renderApp('/groups/10', GROUP_ROUTES)
+     38|
+     39|     const paymentTable = await screen.findByRole('table', { name: 'Pay…
+       |                                       ^
+     40|     expect(within(paymentTable).getByRole('row', { name: 'Bob Alice 15…
+     41|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/pages/GroupDetailPage.test.tsx > GroupDetailPage > records a settlement and reloads the plan (AC-8)
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ recordsSettlement src/pages/GroupDetailPage.test.tsx:78:69
+     76|     expect(countCalls(fetchStub, 'POST /api/groups/10/settlements')).t…
+     77|     expect(countCalls(fetchStub, 'GET /api/groups/10/settlement-plan')…
+     78|     expect(countCalls(fetchStub, 'GET /api/groups/10/settlements')).to…
+       |                                                                     ^
+     79|   })
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 21 passed (25)
+   Start at  16:30:35
+   Duration  1.91s (environment 47%, tests 36%, setup 9%, transform 4%, import 3%)
+

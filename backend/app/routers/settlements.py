@@ -20,6 +20,11 @@ def record_settlement(
     return settlement_service.record_settlement(db, membership.group, body)
 
 
+@router.get("/settlements", response_model=list[SettlementRead])
+def list_settlements(membership: GroupMember, db: DbSession) -> list[Settlement]:
+    return settlement_service.list_settlements(db, membership.group)
+
+
 @router.get("/balances", response_model=list[BalanceRead])
 def get_balances(membership: GroupMember, db: DbSession) -> list[BalanceRead]:
     balances = calculate_balances(db, membership.group)

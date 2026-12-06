@@ -67,6 +67,13 @@ class ExpenseApi:
             f"/api/groups/{group_id}/settlements", json=settlement, headers=as_user(user_id)
         )
 
+    def list_settlements(self, group_id: int, user_id: int) -> list[dict[str, object]]:
+        response = self.client.get(
+            f"/api/groups/{group_id}/settlements", headers=as_user(user_id)
+        )
+        assert response.status_code == 200, response.text
+        return response.json()
+
     def balances(self, group_id: int, user_id: int) -> dict[int, str]:
         """Return net balances as {user_id: "12.34"}."""
         response = self.client.get(f"/api/groups/{group_id}/balances", headers=as_user(user_id))

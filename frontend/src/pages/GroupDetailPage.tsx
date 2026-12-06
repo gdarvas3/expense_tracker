@@ -7,6 +7,7 @@ import {
   getGroup,
   getSettlementPlan,
   listExpenses,
+  listSettlements,
   listUsers,
   recordSettlement,
   removeMember,
@@ -18,6 +19,7 @@ import { ExpenseForm } from '../components/ExpenseForm'
 import { ExpenseList } from '../components/ExpenseList'
 import { MemberList } from '../components/MemberList'
 import { SettlementForm } from '../components/SettlementForm'
+import { SettlementList } from '../components/SettlementList'
 import { SettlementPlan } from '../components/SettlementPlan'
 import { useLoggedInUser } from '../context/currentUser'
 import { useApiData } from '../hooks/useApiData'
@@ -27,6 +29,7 @@ import type {
   ExpenseInput,
   Group,
   Member,
+  Settlement,
   SettlementInput,
   Transfer,
   User,
@@ -47,6 +50,12 @@ export function GroupDetailPage(): ReactElement {
     },
     [user.id, groupId],
   )
+  const loadSettlements = useCallback(
+    function loadSettlements(): Promise<Settlement[]> {
+      return listSettlements(user.id, groupId)
+    },
+    [user.id, groupId],
+  )
   const loadBalances = useCallback(
     function loadBalances(): Promise<Balance[]> {
       return getBalances(user.id, groupId)
@@ -62,6 +71,7 @@ export function GroupDetailPage(): ReactElement {
   const group = useApiData(loadGroup)
   const users = useApiData(listUsers)
   const expenses = useApiData(loadExpenses)
+  const settlements = useApiData(loadSettlements)
   const balances = useApiData(loadBalances)
   const plan = useApiData(loadPlan)
 
@@ -69,6 +79,7 @@ export function GroupDetailPage(): ReactElement {
   function reloadGroupData(): void {
     group.reload()
     expenses.reload()
+    settlements.reload()
     balances.reload()
     plan.reload()
   }
@@ -129,19 +140,28 @@ export function GroupDetailPage(): ReactElement {
       </div>
 
       <div className="group-layout">
-        {/* Decorative receipt framing; the table inside stays a plain, accessible table. */}
-        <section className="receipt" aria-labelledby="expenses-heading">
+        {/* Decorative receipt framing; the tables inside stay plain, accessible tables. */}
+        <div className="receipt">
           <p className="receipt-banner" aria-hidden="true">
             *** SHARED EXPENSES ***
           </p>
-          <h2 id="expenses-heading">Expenses</h2>
-          <ErrorMessage message={expenses.error} />
-          {expenses.data && <ExpenseList expenses={expenses.data} userNames={userNames} />}
+          <section aria-labelledby="expenses-heading">
+            <h2 id="expenses-heading">Expenses</h2>
+            <ErrorMessage message={expenses.error} />
+            {expenses.data && <ExpenseList expenses={expenses.data} userNames={userNames} />}
+          </section>
+          <section className="receipt-section" aria-labelledby="payments-heading">
+            <h2 id="payments-heading">Payments</h2>
+            <ErrorMessage message={settlements.error} />
+            {settlements.data && (
+              <SettlementList settlements={settlements.data} userNames={userNames} />
+            )}
+          </section>
           <div className="receipt-footer" aria-hidden="true">
             <div className="barcode" />
             THANK YOU FOR SPLITTING FAIRLY
           </div>
-        </section>
+        </div>
 
         <div className="group-side">
           <section className="panel">

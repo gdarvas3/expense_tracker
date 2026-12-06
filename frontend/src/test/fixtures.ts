@@ -1,4 +1,4 @@
-import type { Expense, Group, Member, User } from '../types/api'
+import type { Expense, Group, Member, Settlement, User } from '../types/api'
 
 export const ALICE: User = { id: 1, name: 'Alice' }
 export const BOB: User = { id: 2, name: 'Bob' }
@@ -33,4 +33,12 @@ export const GROCERIES: Expense = {
     { user_id: 1, amount: '40.00', percentage: null },
     { user_id: 2, amount: '40.00', percentage: null },
   ],
+}
+
+export const REPAYMENT: Settlement = {
+  id: 200,
+  payer_id: 2,
+  payee_id: 1,
+  amount: '15.00',
+  created_at: '2026-11-03T11:00:00',
 }

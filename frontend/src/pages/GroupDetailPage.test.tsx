@@ -3,13 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { storeUser } from '../context/userStorage'
 import type { MockRoutes } from '../test/fetchMock'
-import { ALICE, BOB, CAROL, GROCERIES, GROUP } from '../test/fixtures'
+import { ALICE, BOB, CAROL, GROCERIES, GROUP, REPAYMENT } from '../test/fixtures'
 import { countCalls, renderApp } from '../test/renderApp'
 
 const GROUP_ROUTES: MockRoutes = {
   'GET /api/users': { body: [ALICE, BOB, CAROL] },
   'GET /api/groups/10': { body: GROUP },
   'GET /api/groups/10/expenses': { body: [GROCERIES] },
+  'GET /api/groups/10/settlements': { body: [REPAYMENT] },
   'GET /api/groups/10/balances': {
     body: [
       { user_id: 1, net: '40.00' },
@@ -29,6 +30,15 @@ describe('GroupDetailPage', function groupDetailPageSuite() {
     const expenseTable = await screen.findByRole('table', { name: 'Expenses' })
     expect(within(expenseTable).getByText('Groceries')).toBeInTheDocument()
     expect(within(expenseTable).getByText('80.00')).toBeInTheDocument()
+  })
+
+  it('lists the recorded payments of the group', async function listsPayments() {
+    storeUser(ALICE)
+    renderApp('/groups/10', GROUP_ROUTES)
+
+    const paymentTable = await screen.findByRole('table', { name: 'Payments' })
+    const paymentRow = within(paymentTable).getByRole('row', { name: 'Bob Alice 15.00' })
+    expect(paymentRow).toBeInTheDocument()
   })
 
   it('records an expense and reloads the balances', async function recordsExpense() {
@@ -66,6 +76,7 @@ describe('GroupDetailPage', function groupDetailPageSuite() {
 
     expect(countCalls(fetchStub, 'POST /api/groups/10/settlements')).toBe(1)
     expect(countCalls(fetchStub, 'GET /api/groups/10/settlement-plan')).toBe(2)
+    expect(countCalls(fetchStub, 'GET /api/groups/10/settlements')).toBe(2)
   })
 
   it('lets the admin add a member who is not in the group yet', async function addsMember() {

@@ -1,0 +1,34 @@
+
+ RUN  v5.1.0 /Users/gabordarvas/repos/msc_2/expense_tracker/frontend
+
+ ✓ src/api/client.test.ts > apiRequest > sends the current user as the X-User-Id header 2ms
+ ✓ src/api/client.test.ts > apiRequest > sends a JSON body 0ms
+ ✓ src/api/client.test.ts > apiRequest > returns undefined for 204 No Content 0ms
+ ✓ src/api/client.test.ts > apiRequest > throws an ApiError carrying the status and the backend message 1ms
+ ✓ src/api/client.test.ts > apiRequest > joins validation issues into one readable message 0ms
+ ✓ src/api/client.test.ts > describeError > uses the message of an ApiError and a generic text otherwise 0ms
+ ✓ src/components/SettlementList.test.tsx > SettlementList > shows who paid whom and how much 49ms
+ ✓ src/components/SettlementList.test.tsx > SettlementList > says so when no payment has been recorded 1ms
+ ✓ src/components/SettlementForm.test.tsx > SettlementForm > submits a payment from the caller to the chosen member (AC-8) 87ms
+ ✓ src/components/SettlementForm.test.tsx > SettlementForm > shows the backend error 33ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lists the expenses of the group 59ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lists the recorded payments of the group 13ms
+ ✓ src/App.test.tsx > App > redirects to the login page when nobody is logged in 51ms
+ ✓ src/App.test.tsx > App > logs in as the chosen user and shows their groups 32ms
+ ✓ src/App.test.tsx > App > shows the group members, balances and settlement plan 21ms
+ ✓ src/App.test.tsx > App > shows the backend message when a non-member opens a group (AC-7) 4ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > submits an equal split among all members by default 102ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > submits a percentage per participant 81ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > records an expense and reloads the balances 62ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > records a settlement and reloads the plan (AC-8) 35ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > lets the admin add a member who is not in the group yet 20ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > shows why a member with a balance cannot be removed (AC-6) 15ms
+ ✓ src/pages/GroupDetailPage.test.tsx > GroupDetailPage > hides member management from regular members 8ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > leaves out unticked members in an exact split 60ms
+ ✓ src/components/ExpenseForm.test.tsx > ExpenseForm > shows the backend error and keeps the input (AC-5) 39ms
+
+ Test Files  6 passed (6)
+      Tests  25 passed (25)
+   Start at  16:33:10
+   Duration  659ms (environment 51%, tests 32%, setup 10%, import 4%, transform 3%)
+

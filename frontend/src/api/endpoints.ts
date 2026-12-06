@@ -71,6 +71,10 @@ export function recordSettlement(
   })
 }
 
+export function listSettlements(userId: number, groupId: number): Promise<Settlement[]> {
+  return apiRequest({ method: 'GET', path: `/groups/${groupId}/settlements`, userId })
+}
+
 export function getBalances(userId: number, groupId: number): Promise<Balance[]> {
   return apiRequest({ method: 'GET', path: `/groups/${groupId}/balances`, userId })
 }

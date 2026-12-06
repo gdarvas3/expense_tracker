@@ -1,3 +1,4 @@
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.exceptions import ValidationError
@@ -26,6 +27,11 @@ def record_settlement(db: Session, group: Group, data: SettlementCreate) -> Sett
     db.add(settlement)
     db.commit()
     return settlement
+
+
+def list_settlements(db: Session, group: Group) -> list[Settlement]:
+    query = select(Settlement).where(Settlement.group_id == group.id).order_by(Settlement.id)
+    return list(db.scalars(query))
 
 
 def settlement_plan(db: Session, group: Group) -> list[Transfer]:
