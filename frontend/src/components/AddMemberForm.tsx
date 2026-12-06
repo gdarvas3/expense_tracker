@@ -10,10 +10,12 @@ interface AddMemberFormProps {
   onAdd(userId: number): Promise<void>
 }
 
+/** Form for the admin to add a user who is not a member yet. */
 export function AddMemberForm(props: AddMemberFormProps): ReactElement {
   const [userId, setUserId] = useState('')
   const adding = useAsyncAction(props.onAdd)
 
+  /** Add the chosen user and clear the selection on success. */
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault()
     if (await adding.run(Number(userId))) {

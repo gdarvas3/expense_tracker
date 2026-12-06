@@ -32,6 +32,7 @@ def parse_hundredths(value: object) -> int:
 
 
 def ensure_storable(decimal_value: Decimal) -> None:
+    """Raise ValueError if the hundredths would not fit in a database integer."""
     # AC-5: checked before quantize(), which raises InvalidOperation beyond 28 digits. Only a
     # ValueError becomes a validation error (400); any other exception would be a 500.
     if abs(decimal_value) * HUNDREDTHS_PER_UNIT > LARGEST_STORABLE_HUNDREDTHS:
@@ -39,6 +40,7 @@ def ensure_storable(decimal_value: Decimal) -> None:
 
 
 def to_finite_decimal(value: object) -> Decimal:
+    """Convert a string or number to a finite Decimal, or raise ValueError."""
     # bool is a subclass of int, but True is not a meaningful amount.
     if isinstance(value, bool) or not isinstance(value, ACCEPTED_INPUT_TYPES):
         raise ValueError("must be a decimal number")

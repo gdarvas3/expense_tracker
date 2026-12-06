@@ -11,6 +11,7 @@ ExpenseBuilder = Callable[[int, int], dict[str, object]]
 
 
 def equal_expense(payer_id: int, amount: str, participant_ids: list[int]) -> dict[str, object]:
+    """Build the request body of an equally split expense."""
     return {
         "description": "Shared expense",
         "amount": amount,
@@ -21,6 +22,7 @@ def equal_expense(payer_id: int, amount: str, participant_ids: list[int]) -> dic
 
 
 def exact_expense(payer_id: int, amount: str, shares: dict[int, str]) -> dict[str, object]:
+    """Build the request body of an expense split by exact amounts."""
     return {
         "description": "Shared expense",
         "amount": amount,
@@ -35,6 +37,7 @@ def exact_expense(payer_id: int, amount: str, shares: dict[int, str]) -> dict[st
 def percentage_expense(
     payer_id: int, amount: str, percentages: dict[int, str]
 ) -> dict[str, object]:
+    """Build the request body of an expense split by percentages."""
     return {
         "description": "Shared expense",
         "amount": amount,
@@ -48,6 +51,7 @@ def percentage_expense(
 
 
 def shares_by_user(expense: dict[str, object]) -> dict[int, str]:
+    """Return the shares of an expense response as {user_id: "12.34"}."""
     return {share["user_id"]: share["amount"] for share in expense["shares"]}
 
 
@@ -114,35 +118,43 @@ def test_ac4_transitive_debt_becomes_a_single_payment(api: ExpenseApi) -> None:
 
 
 def zero_amount(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the amount is zero."""
     return equal_expense(payer_id, "0.00", [payer_id, other_id])
 
 
 def negative_amount(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the amount is negative."""
     return equal_expense(payer_id, "-10.00", [payer_id, other_id])
 
 
 def percentages_below_100(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the percentages sum to 90%."""
     return percentage_expense(payer_id, "100.00", {payer_id: "50", other_id: "40"})
 
 
 def percentages_above_100(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the percentages sum to 110%."""
     return percentage_expense(payer_id, "100.00", {payer_id: "60", other_id: "50"})
 
 
 def exact_shares_below_total(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the exact shares sum to less than the amount."""
     return exact_expense(payer_id, "100.00", {payer_id: "30.00", other_id: "60.00"})
 
 
 def exact_shares_above_total(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the exact shares sum to one cent more than the amount."""
     return exact_expense(payer_id, "100.00", {payer_id: "50.00", other_id: "50.01"})
 
 
 def amount_too_large_to_store(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the amount does not fit in the database."""
     # One cent more than a signed 64-bit integer of cents can hold.
     return equal_expense(payer_id, "92233720368547758.08", [payer_id, other_id])
 
 
 def amount_beyond_decimal_precision(payer_id: int, other_id: int) -> dict[str, object]:
+    """Build an invalid expense: the amount has more digits than Decimal handles by default."""
     return equal_expense(payer_id, "1e30", [payer_id, other_id])
 
 

@@ -16,6 +16,7 @@ from app.main import create_app
 
 @pytest.fixture
 def engine() -> Iterator[Engine]:
+    """Create an in-memory SQLite database with all tables, fresh for each test."""
     # StaticPool keeps one connection, so the in-memory database survives across sessions.
     test_engine = create_engine(
         "sqlite://",
@@ -29,18 +30,22 @@ def engine() -> Iterator[Engine]:
 
 @pytest.fixture
 def session_factory(engine: Engine) -> sessionmaker[Session]:
+    """Return a session factory bound to the test database."""
     return sessionmaker(bind=engine, autoflush=False)
 
 
 @pytest.fixture
 def db_session(session_factory: sessionmaker[Session]) -> Iterator[Session]:
+    """Yield a database session for tests that work on the models directly."""
     with session_factory() as session:
         yield session
 
 
 @pytest.fixture
 def app(session_factory: sessionmaker[Session]) -> FastAPI:
+    """Build the application with its database dependency pointed at the test database."""
     def get_test_db() -> Iterator[Session]:
+        """Yield a session on the test database instead of the real one."""
         with session_factory() as session:
             yield session
 
@@ -51,9 +56,11 @@ def app(session_factory: sessionmaker[Session]) -> FastAPI:
 
 @pytest.fixture
 def client(app: FastAPI) -> TestClient:
+    """Return an HTTP test client for the application."""
     return TestClient(app)
 
 
 @pytest.fixture
 def api(client: TestClient) -> ExpenseApi:
+    """Return the API helper that the acceptance tests use."""
     return ExpenseApi(client)

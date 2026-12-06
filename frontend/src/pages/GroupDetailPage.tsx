@@ -35,34 +35,40 @@ import type {
   User,
 } from '../types/api'
 
+/** Group page: expenses, payments, balances, the plan, and the forms that change them. */
 export function GroupDetailPage(): ReactElement {
   const user = useLoggedInUser()
   const groupId = Number(useParams().groupId)
   const loadGroup = useCallback(
+    /** Load the group with its members. */
     function loadGroup(): Promise<Group> {
       return getGroup(user.id, groupId)
     },
     [user.id, groupId],
   )
   const loadExpenses = useCallback(
+    /** Load the group's expenses. */
     function loadExpenses(): Promise<Expense[]> {
       return listExpenses(user.id, groupId)
     },
     [user.id, groupId],
   )
   const loadSettlements = useCallback(
+    /** Load the group's recorded payments. */
     function loadSettlements(): Promise<Settlement[]> {
       return listSettlements(user.id, groupId)
     },
     [user.id, groupId],
   )
   const loadBalances = useCallback(
+    /** Load every member's net balance. */
     function loadBalances(): Promise<Balance[]> {
       return getBalances(user.id, groupId)
     },
     [user.id, groupId],
   )
   const loadPlan = useCallback(
+    /** Load the simplified settlement plan. */
     function loadPlan(): Promise<Transfer[]> {
       return getSettlementPlan(user.id, groupId)
     },
@@ -75,7 +81,7 @@ export function GroupDetailPage(): ReactElement {
   const balances = useApiData(loadBalances)
   const plan = useApiData(loadPlan)
 
-  // Any change can move every balance, so everything derived from them is fetched again.
+  /** Fetch all group data again: any change can move every balance and what derives from them. */
   function reloadGroupData(): void {
     group.reload()
     expenses.reload()
@@ -84,26 +90,31 @@ export function GroupDetailPage(): ReactElement {
     plan.reload()
   }
 
+  /** Record the expense, then reload the group data. */
   async function handleAddExpense(expense: ExpenseInput): Promise<void> {
     await createExpense(user.id, groupId, expense)
     reloadGroupData()
   }
 
+  /** Record the payment, then reload the group data. */
   async function handleRecordSettlement(settlement: SettlementInput): Promise<void> {
     await recordSettlement(user.id, groupId, settlement)
     reloadGroupData()
   }
 
+  /** Add the member, then reload the group data. */
   async function handleAddMember(memberId: number): Promise<void> {
     await addMember(user.id, groupId, memberId)
     reloadGroupData()
   }
 
+  /** Remove the member, then reload the group data. */
   async function handleRemoveMember(memberId: number): Promise<void> {
     await removeMember(user.id, groupId, memberId)
     reloadGroupData()
   }
 
+  /** Tell whether this member is the current user with the admin role. */
   function isCurrentUserAdmin(member: Member): boolean {
     return member.user_id === user.id && member.role === 'admin'
   }
@@ -219,23 +230,29 @@ export function GroupDetailPage(): ReactElement {
   )
 }
 
+/** Map user IDs to user names. */
 function toNameMap(users: User[]): Map<number, string> {
   return new Map(users.map(toNameEntry))
 }
 
+/** Return a user as an [id, name] pair. */
 function toNameEntry(user: User): [number, string] {
   return [user.id, user.name]
 }
 
+/** Return the ID of a user. */
 function toId(user: User): number {
   return user.id
 }
 
+/** Return the user ID of a member. */
 function toUserId(member: Member): number {
   return member.user_id
 }
 
+/** Build a filter that keeps the user IDs missing from the given list. */
 function isNotIn(excludedIds: number[]): (userId: number) => boolean {
+  /** Tell whether the user ID is missing from the excluded list. */
   return function isNotExcluded(userId: number): boolean {
     return !excludedIds.includes(userId)
   }

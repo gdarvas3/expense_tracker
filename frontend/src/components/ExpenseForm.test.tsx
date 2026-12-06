@@ -6,12 +6,14 @@ import { MEMBERS, USER_NAMES } from '../test/fixtures'
 import type { ExpenseInput } from '../types/api'
 import { ExpenseForm } from './ExpenseForm'
 
+/** Render the form with the given submit handler. */
 function renderForm(submit: (expense: ExpenseInput) => Promise<void>): void {
   render(
     <ExpenseForm members={MEMBERS} userNames={USER_NAMES} defaultPayerId={1} onSubmit={submit} />,
   )
 }
 
+/** Submit handler that succeeds. */
 async function acceptExpense(): Promise<void> {}
 
 describe('ExpenseForm', function expenseFormSuite() {
@@ -80,6 +82,7 @@ describe('ExpenseForm', function expenseFormSuite() {
   })
 
   it('shows the backend error and keeps the input (AC-5)', async function showsBackendError() {
+    /** Submit handler that fails like the backend does for an invalid split. */
     async function rejectExpense(): Promise<void> {
       throw new ApiError(400, 'Percentages must add up to exactly 100%.')
     }

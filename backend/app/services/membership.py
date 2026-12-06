@@ -7,6 +7,7 @@ from app.models import Group
 
 
 def member_ids(group: Group) -> set[int]:
+    """Return the user IDs of the group's current members."""
     return {membership.user_id for membership in group.memberships}
 
 

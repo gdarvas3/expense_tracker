@@ -18,6 +18,7 @@ def create_group(db: Session, data: GroupCreate, creator: User) -> Group:
 
 
 def list_groups_of(db: Session, user: User) -> list[Group]:
+    """Return the groups the user is a member of, ordered by group ID."""
     query = select(Group).join(Membership).where(Membership.user_id == user.id).order_by(Group.id)
     return list(db.scalars(query))
 

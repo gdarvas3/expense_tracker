@@ -15,6 +15,7 @@ export function useAsyncAction<Args extends unknown[]>(
   const [error, setError] = useState<string | null>(null)
   const [isRunning, setIsRunning] = useState(false)
 
+  /** Run the action, tracking whether it is running and keeping its error. */
   async function run(...args: Args): Promise<boolean> {
     setError(null)
     setIsRunning(true)

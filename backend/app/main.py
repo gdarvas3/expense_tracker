@@ -18,17 +18,20 @@ API_PREFIX = "/api"
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Create the database tables when the application starts."""
     Base.metadata.create_all(engine)
     yield
 
 
 async def handle_domain_error(_request: Request, error: DomainError) -> JSONResponse:
+    """Answer a domain error with its own HTTP status code and message."""
     return JSONResponse(status_code=error.status_code, content={"detail": str(error)})
 
 
 async def handle_request_validation_error(
     _request: Request, error: RequestValidationError
 ) -> JSONResponse:
+    """Answer a malformed request with 400 and the list of validation issues."""
     # AC-5: invalid input must be rejected with 400, not FastAPI's default 422.
     return JSONResponse(
         status_code=status.HTTP_400_BAD_REQUEST,

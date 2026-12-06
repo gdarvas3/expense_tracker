@@ -26,6 +26,7 @@ def get_current_user(db: DbSession, x_user_id: Annotated[str | None, Header()] =
 
 
 def parse_user_id(header_value: str | None) -> int:
+    """Convert the header value to a user ID, accepting only ASCII digits."""
     # isascii() guards against Unicode digits such as "²", which isdigit() accepts.
     if not header_value or not (header_value.isascii() and header_value.isdigit()):
         raise UnauthorizedError("Missing or invalid X-User-Id header.")

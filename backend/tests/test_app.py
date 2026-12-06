@@ -24,10 +24,12 @@ def register_probe_routes(app: FastAPI) -> None:
 
     @app.post("/probe/validate")
     def validate_body(body: PositiveAmount) -> PositiveAmount:
+        """Echo a body that passed validation."""
         return body
 
     @app.get("/probe/raise/{error_name}")
     def raise_domain_error(error_name: str) -> None:
+        """Raise the domain error named in the path."""
         raise DOMAIN_ERRORS_BY_NAME[error_name]("probe message")
 
 
@@ -42,6 +44,7 @@ DOMAIN_ERRORS_BY_NAME: dict[str, type[DomainError]] = {
 
 @pytest.fixture
 def probe_client(app: FastAPI) -> TestClient:
+    """Return a test client for the application with the probe routes added."""
     register_probe_routes(app)
     return TestClient(app)
 

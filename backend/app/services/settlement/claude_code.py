@@ -39,6 +39,7 @@ def settle_largest_pair(open_balances: dict[int, int]) -> Transfer:
 
 
 def largest_creditor(open_balances: dict[int, int]) -> int:
+    """Return the user who is owed the most; the lowest user ID wins a tie."""
     # Negated IDs make max() prefer the lowest user ID among equal amounts.
     _, negated_user_id = max(
         (net, -user_id) for user_id, net in open_balances.items() if net > 0
@@ -47,6 +48,7 @@ def largest_creditor(open_balances: dict[int, int]) -> int:
 
 
 def largest_debtor(open_balances: dict[int, int]) -> int:
+    """Return the user who owes the most; the lowest user ID wins a tie."""
     _, negated_user_id = max(
         (-net, -user_id) for user_id, net in open_balances.items() if net < 0
     )

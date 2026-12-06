@@ -19,10 +19,12 @@ export function SettlementForm(props: SettlementFormProps): ReactElement {
   const [amount, setAmount] = useState('')
   const submission = useAsyncAction(props.onSubmit)
 
+  /** Keep the typed amount in state. */
   function handleAmountChange(event: ChangeEvent<HTMLInputElement>): void {
     setAmount(event.target.value)
   }
 
+  /** Submit the payment and clear the form on success. */
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault()
     const succeeded = await submission.run({
@@ -75,6 +77,7 @@ export function SettlementForm(props: SettlementFormProps): ReactElement {
   )
 }
 
+/** Return the user ID of a member. */
 function toUserId(member: Member): number {
   return member.user_id
 }

@@ -26,15 +26,18 @@ export function useApiData<T>(load: () => Promise<T>): ApiData<T> {
   const [reloadCount, setReloadCount] = useState(0)
 
   useEffect(
+    /** Start loading; the cleanup makes a response that arrives too late be ignored. */
     function loadData() {
       let isStale = false
 
+      /** Show the loaded data, unless the response is stale. */
       function showData(data: T): void {
         if (!isStale) {
           setState({ data, error: null, isLoading: false })
         }
       }
 
+      /** Show the error message, unless the response is stale. */
       function showError(error: unknown): void {
         if (!isStale) {
           setState({ data: null, error: describeError(error), isLoading: false })
@@ -42,6 +45,7 @@ export function useApiData<T>(load: () => Promise<T>): ApiData<T> {
       }
 
       load().then(showData, showError)
+      /** Mark the pending response as stale. */
       return function ignoreLateResponse(): void {
         isStale = true
       }
@@ -49,6 +53,7 @@ export function useApiData<T>(load: () => Promise<T>): ApiData<T> {
     [load, reloadCount],
   )
 
+  /** Fetch the data again by changing a dependency of the effect. */
   function reload(): void {
     setReloadCount(incrementCount)
   }
@@ -56,6 +61,7 @@ export function useApiData<T>(load: () => Promise<T>): ApiData<T> {
   return { ...state, reload }
 }
 
+/** Return the count plus one. */
 function incrementCount(count: number): number {
   return count + 1
 }

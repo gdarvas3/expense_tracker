@@ -19,18 +19,22 @@ export function LoginPage(): ReactElement {
     return <Navigate to="/" replace />
   }
 
+  /** Keep the chosen user ID in state. */
   function handleUserChange(event: ChangeEvent<HTMLSelectElement>): void {
     setSelectedUserId(event.target.value)
   }
 
+  /** Keep the typed user name in state. */
   function handleNameChange(event: ChangeEvent<HTMLInputElement>): void {
     setNewUserName(event.target.value)
   }
 
+  /** Tell whether this user is the one chosen in the dropdown. */
   function isSelectedUser(candidate: User): boolean {
     return String(candidate.id) === selectedUserId
   }
 
+  /** Log in as the chosen user. */
   function handleLogIn(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault()
     const chosenUser = users.data?.find(isSelectedUser)
@@ -39,10 +43,12 @@ export function LoginPage(): ReactElement {
     }
   }
 
+  /** Create a user and log in as them. */
   async function createAndLogIn(name: string): Promise<void> {
     logIn(await createUser(name))
   }
 
+  /** Create a user from the typed name and log in as them. */
   function handleCreateUser(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault()
     void creation.run(newUserName.trim())
@@ -83,6 +89,7 @@ export function LoginPage(): ReactElement {
   )
 }
 
+/** Render one user as a dropdown option. */
 function renderUserOption(user: User): ReactElement {
   return (
     <option key={user.id} value={user.id}>

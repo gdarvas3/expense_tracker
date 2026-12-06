@@ -21,4 +21,5 @@ def create_user(db: Session, data: UserCreate) -> User:
 
 
 def list_users(db: Session) -> list[User]:
+    """Return all users ordered by ID."""
     return list(db.scalars(select(User).order_by(User.id)))

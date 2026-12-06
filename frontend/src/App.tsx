@@ -5,6 +5,7 @@ import { GroupDetailPage } from './pages/GroupDetailPage'
 import { GroupListPage } from './pages/GroupListPage'
 import { LoginPage } from './pages/LoginPage'
 
+/** Route table: the login page is public, every other page needs a logged-in user. */
 export function App(): ReactElement {
   return (
     <Routes>

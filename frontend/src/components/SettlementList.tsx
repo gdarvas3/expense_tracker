@@ -8,10 +8,12 @@ interface SettlementListProps {
 
 /** The payments recorded between members, in the order they were recorded. */
 export function SettlementList({ settlements, userNames }: SettlementListProps): ReactElement {
+  /** Return the user's name, or "User <id>" when the name is not known. */
   function nameOf(userId: number): string {
     return userNames.get(userId) ?? `User ${userId}`
   }
 
+  /** Render one payment as a table row. */
   function renderSettlement(settlement: Settlement): ReactElement {
     return (
       <tr key={settlement.id}>

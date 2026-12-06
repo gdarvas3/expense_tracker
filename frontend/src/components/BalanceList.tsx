@@ -8,6 +8,7 @@ interface BalanceListProps {
 
 /** Net balance per member: positive means the others owe them. */
 export function BalanceList({ balances, userNames }: BalanceListProps): ReactElement {
+  /** Render one member's row, coloured by the sign of the balance. */
   function renderBalance(balance: Balance): ReactElement {
     return (
       <tr key={balance.user_id}>

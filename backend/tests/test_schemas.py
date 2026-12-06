@@ -22,6 +22,7 @@ VALID_EXPENSE: dict[str, object] = {
 
 
 def expense_with(**overrides: object) -> dict[str, object]:
+    """Return a valid expense body with the given fields replaced."""
     return {**VALID_EXPENSE, **overrides}
 
 

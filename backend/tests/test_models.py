@@ -10,6 +10,7 @@ from app.models import Expense, ExpenseShare, Group, Membership, Settlement, Use
 
 @pytest.fixture
 def group_with_two_members(db_session: Session) -> Group:
+    """Store a group with Alice as admin and Bob as member."""
     alice = User(name="Alice")
     bob = User(name="Bob")
     group = Group(

@@ -11,21 +11,25 @@ from app.models import Group, Membership, User
 
 @pytest.fixture
 def admin(db_session: Session) -> User:
+    """Store the user who is the group admin."""
     return add_user(db_session, "Alice")
 
 
 @pytest.fixture
 def member(db_session: Session) -> User:
+    """Store the user who is a regular member."""
     return add_user(db_session, "Bob")
 
 
 @pytest.fixture
 def outsider(db_session: Session) -> User:
+    """Store a user who belongs to no group."""
     return add_user(db_session, "Mallory")
 
 
 @pytest.fixture
 def group(db_session: Session, admin: User, member: User) -> Group:
+    """Store a group with the admin and the member."""
     group = Group(
         name="Trip",
         memberships=[
@@ -39,6 +43,7 @@ def group(db_session: Session, admin: User, member: User) -> Group:
 
 
 def add_user(db_session: Session, name: str) -> User:
+    """Store a user with the given name and return it."""
     user = User(name=name)
     db_session.add(user)
     db_session.commit()

@@ -8,7 +8,9 @@ interface MemberRowProps {
   onRemove?(userId: number): void
 }
 
+/** One member with their role and, for the admin, a remove button. */
 export function MemberRow({ member, name, onRemove }: MemberRowProps): ReactElement {
+  /** Ask the parent to remove this member. */
   function handleRemoveClick(): void {
     onRemove?.(member.user_id)
   }

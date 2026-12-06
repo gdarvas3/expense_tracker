@@ -19,10 +19,12 @@ IMPLEMENTATIONS = [
 
 @pytest.fixture(params=IMPLEMENTATIONS)
 def simplify_debts(request: pytest.FixtureRequest) -> SimplifyDebts:
+    """Run each test once per implementation (Claude Code and Copilot)."""
     return request.param
 
 
 def apply_transfers(balances: dict[int, int], transfers: list[Transfer]) -> dict[int, int]:
+    """Return the balances that remain after making the transfers."""
     remaining = dict(balances)
     for transfer in transfers:
         remaining[transfer.from_user_id] += transfer.amount_cents

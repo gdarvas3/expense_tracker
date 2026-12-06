@@ -8,10 +8,12 @@ interface SettlementPlanProps {
 
 /** The simplified list of payments computed by the backend (AC-4). */
 export function SettlementPlan({ transfers, userNames }: SettlementPlanProps): ReactElement {
+  /** Return the user's name, or "User <id>" when the name is not known. */
   function nameOf(userId: number): string {
     return userNames.get(userId) ?? `User ${userId}`
   }
 
+  /** Render one planned payment as an IOU slip. */
   function renderTransfer(transfer: Transfer): ReactElement {
     return (
       <li key={`${transfer.from_user_id}-${transfer.to_user_id}`} className="slip">

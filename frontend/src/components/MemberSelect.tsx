@@ -12,10 +12,12 @@ interface MemberSelectProps {
 
 /** A <select> of users by name; the value is the user ID as a string. */
 export function MemberSelect(props: MemberSelectProps): ReactElement {
+  /** Pass the chosen user ID to the parent. */
   function handleChange(event: ChangeEvent<HTMLSelectElement>): void {
     props.onChange(event.target.value)
   }
 
+  /** Render one user as an option. */
   function renderOption(userId: number): ReactElement {
     return (
       <option key={userId} value={userId}>

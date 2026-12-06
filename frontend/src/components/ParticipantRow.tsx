@@ -13,10 +13,12 @@ interface ParticipantRowProps {
 
 /** One member in the expense form: whether they share the expense, and their part of it. */
 export function ParticipantRow(props: ParticipantRowProps): ReactElement {
+  /** Tell the form whether this member shares the expense. */
   function handleIncludedChange(event: ChangeEvent<HTMLInputElement>): void {
     props.onIncludedChange(props.userId, event.target.checked)
   }
 
+  /** Tell the form this member's percentage or amount. */
   function handleValueChange(event: ChangeEvent<HTMLInputElement>): void {
     props.onValueChange(props.userId, event.target.value)
   }

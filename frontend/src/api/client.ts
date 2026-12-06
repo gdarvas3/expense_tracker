@@ -13,9 +13,11 @@ export interface ApiRequest {
   body?: unknown
 }
 
+/** A failed API call: the HTTP status and a message that can be shown to the user. */
 export class ApiError extends Error {
   readonly status: number
 
+  /** Create the error from the status and message of the failed response. */
   constructor(status: number, message: string) {
     super(message)
     this.name = 'ApiError'
@@ -47,6 +49,7 @@ export function describeError(error: unknown): string {
   return error instanceof ApiError ? error.message : GENERIC_ERROR_MESSAGE
 }
 
+/** Build the headers: JSON content type for a body, X-User-Id for a known caller. */
 function buildHeaders(request: ApiRequest): Record<string, string> {
   const headers: Record<string, string> = {}
   if (request.body !== undefined) {
@@ -58,6 +61,7 @@ function buildHeaders(request: ApiRequest): Record<string, string> {
   return headers
 }
 
+/** Read the message of a failed response, falling back to a generic one. */
 async function readErrorMessage(response: Response): Promise<string> {
   try {
     return describeErrorDetail(await response.json()) ?? GENERIC_ERROR_MESSAGE
@@ -81,6 +85,7 @@ function describeErrorDetail(payload: unknown): string | null {
   return null
 }
 
+/** Describe one validation issue as "field: message". */
 function describeValidationIssue(issue: unknown): string {
   if (!isRecord(issue) || typeof issue.msg !== 'string') {
     return 'Invalid input'
@@ -89,6 +94,7 @@ function describeValidationIssue(issue: unknown): string {
   return field === undefined ? issue.msg : `${String(field)}: ${issue.msg}`
 }
 
+/** Tell whether a value is a non-null object, so its fields can be read safely. */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }

@@ -6,6 +6,7 @@ import { MEMBERS, USER_NAMES } from '../test/fixtures'
 import type { SettlementInput } from '../types/api'
 import { SettlementForm } from './SettlementForm'
 
+/** Render the form with the given submit handler. */
 function renderForm(submit: (settlement: SettlementInput) => Promise<void>): void {
   render(
     <SettlementForm
@@ -17,6 +18,7 @@ function renderForm(submit: (settlement: SettlementInput) => Promise<void>): voi
   )
 }
 
+/** Submit handler that succeeds. */
 async function acceptSettlement(): Promise<void> {}
 
 describe('SettlementForm', function settlementFormSuite() {
@@ -34,6 +36,7 @@ describe('SettlementForm', function settlementFormSuite() {
   })
 
   it('shows the backend error', async function showsBackendError() {
+    /** Submit handler that fails like the backend does for an invalid payment. */
     async function rejectSettlement(): Promise<void> {
       throw new ApiError(400, 'Payer and payee must be different members.')
     }

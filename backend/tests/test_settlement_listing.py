@@ -4,10 +4,12 @@ from api_client import ExpenseApi
 
 
 def payment(payer_id: int, payee_id: int, amount: str) -> dict[str, object]:
+    """Build the request body of a payment."""
     return {"payer_id": payer_id, "payee_id": payee_id, "amount": amount}
 
 
 def parties_and_amount(settlement: dict[str, object]) -> tuple[object, object, object]:
+    """Reduce a payment to (payer, payee, amount) for comparison."""
     return settlement["payer_id"], settlement["payee_id"], settlement["amount"]
 
 

@@ -27,6 +27,7 @@ def calculate_shares(
 
 
 def split_equally(amount_cents: int, participants: list[ParticipantInput]) -> dict[int, int]:
+    """Split the amount equally; leftover cents go to the lowest user IDs (AC-1, AC-3)."""
     ensure_not_given(participants, get_percentage, "percentage")
     ensure_not_given(participants, get_exact_amount, "amount")
     base_share, leftover_cents = divmod(amount_cents, len(participants))
@@ -37,6 +38,7 @@ def split_equally(amount_cents: int, participants: list[ParticipantInput]) -> di
 def split_by_percentage(
     amount_cents: int, participants: list[ParticipantInput]
 ) -> dict[int, int]:
+    """Split the amount by percentages that must sum to exactly 100% (AC-2, AC-5)."""
     ensure_not_given(participants, get_exact_amount, "amount")
     percentages = required_values(participants, get_percentage, "percentage")
     if sum(percentages.values()) != FULL_PERCENT_BASIS_POINTS:
@@ -50,6 +52,7 @@ def split_by_percentage(
 
 
 def split_exactly(amount_cents: int, participants: list[ParticipantInput]) -> dict[int, int]:
+    """Use the given exact shares, which must sum to the amount (AC-5)."""
     ensure_not_given(participants, get_percentage, "percentage")
     shares = required_values(participants, get_exact_amount, "amount")
     if sum(shares.values()) != amount_cents:

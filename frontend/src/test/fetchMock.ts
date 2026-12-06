@@ -12,6 +12,7 @@ const NOT_FOUND: MockResponse = { status: 404, body: { detail: 'No mock route.' 
 
 /** Replace the global fetch with a stub that answers from the given routes. */
 export function mockFetch(routes: MockRoutes): Mock {
+  /** Answer a request from its mock route, or with 404 if there is none. */
   async function answer(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
     const route = `${init?.method ?? 'GET'} ${String(input)}`
     const { status = 200, body } = routes[route] ?? NOT_FOUND

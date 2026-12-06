@@ -22,6 +22,7 @@ export function renderApp(startPath: string, routes: MockRoutes): Mock {
 export function countCalls(fetchStub: Mock, route: string): number {
   return fetchStub.mock.calls.filter(isCallTo).length
 
+  /** Tell whether a recorded fetch call went to the route. */
   function isCallTo(call: unknown[]): boolean {
     const [input, init] = call as [RequestInfo | URL, RequestInit | undefined]
     return `${init?.method ?? 'GET'} ${String(input)}` === route

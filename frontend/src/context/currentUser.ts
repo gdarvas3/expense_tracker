@@ -9,6 +9,7 @@ export interface CurrentUserState {
 
 export const CurrentUserContext = createContext<CurrentUserState | null>(null)
 
+/** Return the current user state; throws outside <CurrentUserProvider>. */
 export function useCurrentUser(): CurrentUserState {
   const state = useContext(CurrentUserContext)
   if (state === null) {

@@ -9,10 +9,12 @@ from app.services.split import calculate_shares
 
 
 def plain(*user_ids: int) -> list[ParticipantInput]:
+    """Build participants without a percentage or an amount."""
     return [ParticipantInput.model_validate({"user_id": user_id}) for user_id in user_ids]
 
 
 def with_percentages(percentages: dict[int, str]) -> list[ParticipantInput]:
+    """Build participants with a percentage each."""
     return [
         ParticipantInput.model_validate({"user_id": user_id, "percentage": percentage})
         for user_id, percentage in percentages.items()
@@ -20,6 +22,7 @@ def with_percentages(percentages: dict[int, str]) -> list[ParticipantInput]:
 
 
 def with_amounts(amounts: dict[int, str]) -> list[ParticipantInput]:
+    """Build participants with an exact amount each."""
     return [
         ParticipantInput.model_validate({"user_id": user_id, "amount": amount})
         for user_id, amount in amounts.items()

@@ -6,6 +6,7 @@ from app.services.balance_service import net_balances
 
 
 def expense(payer_id: int, shares: dict[int, int]) -> Expense:
+    """Build an unsaved expense from its payer and the shares in cents."""
     return Expense(
         payer_id=payer_id,
         description="Test",
@@ -19,6 +20,7 @@ def expense(payer_id: int, shares: dict[int, int]) -> Expense:
 
 
 def settlement(payer_id: int, payee_id: int, amount_cents: int) -> Settlement:
+    """Build an unsaved payment."""
     return Settlement(payer_id=payer_id, payee_id=payee_id, amount_cents=amount_cents)
 
 

@@ -12,7 +12,9 @@ const SPLIT_TYPE_LABELS: Record<SplitType, string> = {
   exact: 'By exact amounts',
 }
 
+/** Table of the group's expenses, in the order the API returns them. */
 export function ExpenseList({ expenses, userNames }: ExpenseListProps): ReactElement {
+  /** Render one expense as a table row. */
   function renderExpense(expense: Expense): ReactElement {
     return (
       <tr key={expense.id}>

@@ -17,16 +17,19 @@ router = APIRouter(prefix="/groups/{group_id}", tags=["settlements"])
 def record_settlement(
     body: SettlementCreate, membership: GroupMember, db: DbSession
 ) -> Settlement:
+    """Record a payment between two members; members only (AC-8)."""
     return settlement_service.record_settlement(db, membership.group, body)
 
 
 @router.get("/settlements", response_model=list[SettlementRead])
 def list_settlements(membership: GroupMember, db: DbSession) -> list[Settlement]:
+    """List the group's payments in the order they were recorded; members only."""
     return settlement_service.list_settlements(db, membership.group)
 
 
 @router.get("/balances", response_model=list[BalanceRead])
 def get_balances(membership: GroupMember, db: DbSession) -> list[BalanceRead]:
+    """Return every member's net balance, ordered by user ID; members only."""
     balances = calculate_balances(db, membership.group)
     return [
         BalanceRead(user_id=user_id, net_cents=net_cents)
@@ -36,4 +39,5 @@ def get_balances(membership: GroupMember, db: DbSession) -> list[BalanceRead]:
 
 @router.get("/settlement-plan", response_model=list[TransferRead])
 def get_settlement_plan(membership: GroupMember, db: DbSession) -> list[Transfer]:
+    """Return the simplified payments that settle the group; members only (AC-4)."""
     return settlement_service.settlement_plan(db, membership.group)

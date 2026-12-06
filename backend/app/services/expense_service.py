@@ -35,6 +35,7 @@ def create_expense(db: Session, group: Group, data: ExpenseCreate) -> Expense:
 
 
 def build_share(participant: ParticipantInput, shares: dict[int, int]) -> ExpenseShare:
+    """Build the stored share of one participant from the calculated shares."""
     return ExpenseShare(
         user_id=participant.user_id,
         share_cents=shares[participant.user_id],
@@ -43,5 +44,6 @@ def build_share(participant: ParticipantInput, shares: dict[int, int]) -> Expens
 
 
 def list_expenses(db: Session, group: Group) -> list[Expense]:
+    """Return the group's expenses in the order they were recorded."""
     query = select(Expense).where(Expense.group_id == group.id).order_by(Expense.id)
     return list(db.scalars(query))

@@ -30,6 +30,7 @@ def record_settlement(db: Session, group: Group, data: SettlementCreate) -> Sett
 
 
 def list_settlements(db: Session, group: Group) -> list[Settlement]:
+    """Return the group's payments in the order they were recorded."""
     query = select(Settlement).where(Settlement.group_id == group.id).order_by(Settlement.id)
     return list(db.scalars(query))
 

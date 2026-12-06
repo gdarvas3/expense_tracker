@@ -11,17 +11,21 @@ interface MemberListProps {
   onRemove?(userId: number): Promise<void>
 }
 
+/** List of the group's members; the admin can remove them from here. */
 export function MemberList({ members, userNames, onRemove }: MemberListProps): ReactElement {
   const removal = useAsyncAction(removeMember)
 
+  /** Call the parent's remove handler, so useAsyncAction can keep its error. */
   async function removeMember(userId: number): Promise<void> {
     await onRemove?.(userId)
   }
 
+  /** Start removing a member without waiting for the result. */
   function startRemoval(userId: number): void {
     void removal.run(userId)
   }
 
+  /** Render one member as a row. */
   function renderMember(member: Member): ReactElement {
     return (
       <MemberRow

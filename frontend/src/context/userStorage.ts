@@ -7,6 +7,7 @@ import type { User } from '../types/api'
 
 const STORAGE_KEY = 'expense-splitter.current-user'
 
+/** Return the remembered user, or null if there is none or storage fails. */
 export function loadStoredUser(): User | null {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
@@ -16,6 +17,7 @@ export function loadStoredUser(): User | null {
   }
 }
 
+/** Remember the user in localStorage. */
 export function storeUser(user: User): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
@@ -24,6 +26,7 @@ export function storeUser(user: User): void {
   }
 }
 
+/** Forget the remembered user. */
 export function clearStoredUser(): void {
   try {
     localStorage.removeItem(STORAGE_KEY)
@@ -32,6 +35,7 @@ export function clearStoredUser(): void {
   }
 }
 
+/** Parse the stored JSON; null unless it has a numeric id and a string name. */
 function parseUser(stored: string): User | null {
   const value: unknown = JSON.parse(stored)
   if (typeof value !== 'object' || value === null) {
